@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-rose: #C2185B;
+    --color-rose-light: #F8BBD9;
+    --color-rose-pale: #FFF0F5;
+    --color-cream: #FFFCF8;
+    --color-ink: #1A0A12;
+    --color-ink-muted: #7A5566;
+    --color-border: #EDD5E0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-body bg-cream-50 text-rose-900 antialiased;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  *:focus-visible {
+    @apply outline-none ring-2 ring-rose-600 ring-offset-2;
+  }
+}
+
+@layer components {
+  /* Book cover placeholder */
+  .book-cover-gradient {
+    background: linear-gradient(135deg, var(--cover-color) 0%, color-mix(in srgb, var(--cover-color) 70%, #000) 100%);
+  }
+
+  /* Scrollbar styling */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #EDD5E0 transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar { width: 4px; height: 4px; }
+  .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { @apply bg-mauve-200 rounded-full; }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .font-display { font-family: 'Cormorant Garamond', Georgia, serif; }
+  .animate-fade-in { animation: fadeIn 0.3s ease forwards; }
+  .animate-slide-up { animation: slideUp 0.35s ease forwards; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+}
